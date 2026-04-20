@@ -1,0 +1,58 @@
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Post App</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="glass-bg"></div>
+
+    <div id="auth-container" class="card">
+        <div id="signup-box">
+            <h1>Join Us</h1>
+            <p>Create an account to start posting</p>
+            <input type="text" id="signup-user" placeholder="Username">
+            <input type="password" id="signup-pass" placeholder="Password">
+            <button class="btn-primary" onclick="handleSignup()">Sign Up</button>
+            <p class="toggle-text">Already have an account? <span onclick="toggleAuth()">Login</span></p>
+        </div>
+
+        <div id="login-box" class="hidden">
+            <h1>Welcome Back</h1>
+            <p>Login to your dashboard</p>
+            <input type="text" id="login-user" placeholder="Username">
+            <input type="password" id="login-pass" placeholder="Password">
+            <button class="btn-primary" onclick="handleLogin()">Login</button>
+            <p class="toggle-text">New here? <span onclick="toggleAuth()">Create account</span></p>
+        </div>
+    </div>
+
+    <div id="app-container" class="app-wrapper hidden">
+        <nav class="navbar">
+            <h2>Social<span>Box</span></h2>
+            <div class="user-info">
+                <span>Hi, <b id="display-user"></b></span>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+
+        <div class="main-content">
+            <div class="post-creator card">
+                <h3>Create a New Post</h3>
+                <input type="text" id="post-title" placeholder="Title of your post">
+                <textarea id="post-content" rows="3" placeholder="What's happening?"></textarea>
+                <button id="post-btn" class="btn-primary" onclick="addPost()">Post Now</button>
+            </div>
+
+            <div id="post-list" class="feed">
+                </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
